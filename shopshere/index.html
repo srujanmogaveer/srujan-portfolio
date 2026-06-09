@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSphere - Online Store</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Minimal, clean custom styles */
+  .hero { padding: 3.5rem 0; }
+  .hero img { max-height: 320px; object-fit: cover; }
+  .card-img-top { object-fit: cover; height: 220px; }
+  @media (min-width:768px){ .card-img-top{ height:260px; } }
+  .form-required::after{ content:" *"; color:#d00; }
+  .modal-success{ display:flex; align-items:center; justify-content:center; padding:2rem; text-align:center; }
+  .success-icon{ font-size:3rem; margin-bottom:.5rem; }
+  /* Make modal inputs comfortable on small screens */
+  .modal-body .form-control, .modal-body textarea { font-size: .95rem; }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">ShopSphere</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold">Smart Shopping Starts Here</h1>
+        <p class="lead">Shop premium products with secure payments and fast delivery.</p>
+        <a href="products.html" class="btn btn-warning btn-lg">Shop Now</a>
+      </div>
+
+      <div class="col-lg-6 text-center">
+        <img src="images/hero.jpg" class="img-fluid rounded shadow" alt="Shop hero">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+
+    <h2 class="text-center mb-5">Featured Products</h2>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="images/product1.jpg" class="card-img-top" alt="Wireless Headphones">
+          <div class="card-body text-center">
+            <h5>Wireless Headphones</h5>
+            <p class="text-muted mb-2">₹2,999</p>
+            <button class="btn btn-primary w-100 btn-buy" data-product="Wireless Headphones">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="images/product2.jpg" class="card-img-top" alt="Smart Watch">
+          <div class="card-body text-center">
+            <h5>Smart Watch</h5>
+            <p class="text-muted mb-2">₹3,499</p>
+            <button class="btn btn-primary w-100 btn-buy" data-product="Smart Watch">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="images/product3.jpg" class="card-img-top" alt="Smart Phone">
+          <div class="card-body text-center">
+            <h5>Smart Phone</h5>
+            <p class="text-muted mb-2">₹19,999</p>
+            <button class="btn btn-primary w-100 btn-buy" data-product="Smart Phone">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <h2 class="text-center mb-4">Why Choose Us</h2>
+
+    <div class="row text-center">
+
+      <div class="col-md-4">
+        <h3>🚚</h3>
+        <h5>Fast Delivery</h5>
+        <p>Quick shipping nationwide.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h3>🔒</h3>
+        <h5>Secure Payments</h5>
+        <p>Trusted payment gateway.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h3>⭐</h3>
+        <h5>Quality Products</h5>
+        <p>Premium verified brands.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container text-center">
+    <p>© 2026 ShopSphere. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Order Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form id="orderForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModalLabel">Place Your Order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Product</label>
+            <input type="text" id="productName" class="form-control" readonly>
+          </div>
+
+          <div class="mb-3">
+            <label for="customerName" class="form-label form-required">Name</label>
+            <input type="text" id="customerName" class="form-control" placeholder="Your full name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="customerPhone" class="form-label form-required">Phone Number</label>
+            <input type="tel" id="customerPhone" class="form-control" placeholder="9876543210" pattern="[0-9]{10}" required>
+            <div class="form-text">Enter 10 digit phone number.</div>
+            <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="customerEmail" class="form-label form-required">Email</label>
+            <input type="email" id="customerEmail" class="form-control" placeholder="you@example.com" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="customerAddress" class="form-label form-required">Address</label>
+            <textarea id="customerAddress" class="form-control" rows="3" placeholder="Shipping address" required></textarea>
+            <div class="invalid-feedback">Please enter your address.</div>
+          </div>
+
+          <div id="formAlert" class="alert alert-danger d-none" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Place Order</button>
+        </div>
+      </form>
+
+      <div id="successState" class="d-none">
+        <div class="modal-body modal-success">
+          <div>
+            <div class="success-icon">✅</div>
+            <h5 class="mb-2">Your Order Has Been Placed Successfully!</h5>
+            <p class="text-muted mb-0">We will contact you shortly to confirm the details.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const orderModalEl = document.getElementById('orderModal');
+  const orderModal = new bootstrap.Modal(orderModalEl);
+  const orderForm = document.getElementById('orderForm');
+  const productNameInput = document.getElementById('productName');
+  const successState = document.getElementById('successState');
+  const formAlert = document.getElementById('formAlert');
+
+  // Attach click listeners to Buy Now buttons (delegation safe)
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.btn-buy');
+    if (!btn) return;
+    const product = btn.dataset.product || btn.closest('.card')?.querySelector('h5')?.textContent?.trim() || '';
+    // Reset and prepare form
+    orderForm.classList.remove('was-validated');
+    formAlert.classList.add('d-none');
+    orderForm.reset();
+    successState.classList.add('d-none');
+    orderForm.classList.remove('d-none');
+    productNameInput.value = product;
+    orderModalEl.querySelector('.modal-title').textContent = product ? ('Order — ' + product) : 'Place Your Order';
+    orderModal.show();
+    orderModalEl.addEventListener('shown.bs.modal', function handler() {
+      document.getElementById('customerName').focus();
+      orderModalEl.removeEventListener('shown.bs.modal', handler);
+    });
+  });
+
+  // Form submit handling
+  orderForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    // HTML5 validation
+    if (!orderForm.checkValidity()) {
+      orderForm.classList.add('was-validated');
+      return;
+    }
+
+    // Additional phone validation
+    const phone = document.getElementById('customerPhone').value.trim();
+    if (!/^[0-9]{10}$/.test(phone)) {
+      formAlert.textContent = 'Please enter a valid 10-digit phone number.';
+      formAlert.classList.remove('d-none');
+      return;
+    }
+
+    // Simulate submission (replace with real API call)
+    const submitBtn = orderForm.querySelector('[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Placing...';
+
+    setTimeout(() => {
+      // Show success state
+      orderForm.classList.add('d-none');
+      successState.classList.remove('d-none');
+
+      // Reset submit button
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Place Order';
+
+      // Auto-close after a few seconds
+      setTimeout(() => {
+        orderModal.hide();
+        // Reset for next time
+        orderForm.reset();
+        orderForm.classList.remove('was-validated');
+        successState.classList.add('d-none');
+        orderForm.classList.remove('d-none');
+        orderModalEl.querySelector('.modal-title').textContent = 'Place Your Order';
+      }, 3000);
+    }, 900);
+  });
+
+  // Ensure modal resets when closed manually
+  orderModalEl.addEventListener('hidden.bs.modal', function () {
+    orderForm.reset();
+    orderForm.classList.remove('was-validated');
+    formAlert.classList.add('d-none');
+    successState.classList.add('d-none');
+    orderForm.classList.remove('d-none');
+    orderModalEl.querySelector('.modal-title').textContent = 'Place Your Order';
+  });
+
+})();
+</script>
+
+</body>
+</html>
